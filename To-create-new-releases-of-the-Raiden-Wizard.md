@@ -1,6 +1,6 @@
 We are yet to automate the build/release of new Wizard releases. Until this is not done, read below to find out what is needed to get a Wizard binary.
 
-## Quick HOWTO create new Wizard releases
+### Quick HOWTO create new Wizard releases
 
  1. Write the toml file with the configuration for the desired target (network, tokens, services version, funding requirements) according to the definition below.
  1. Run the script available on `tools/build_static_binary.sh`, passing the path of the configuration file you want as a parameter.
