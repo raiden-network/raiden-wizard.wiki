@@ -1,4 +1,12 @@
-### Configuration
+We are yet to automate the build/release of new Wizard releases. Until this is not done, read below to find out what is needed to get a Wizard binary.
+
+## Quick HOWTO create new Wizard releases
+
+ 1. Write the toml file with the configuration for the desired target (network, tokens, services version, funding requirements) according to the definition below.
+ 1. Run the script available on `tools/build_static_binary.sh`, passing the path of the configuration file you want as a parameter.
+
+
+### TOML Configuration File
 
 When starting, the wizard looks for a file called `settings.toml` on the folder `resources/conf`. The following values need to be always set:
 
@@ -26,8 +34,10 @@ When starting, the wizard looks for a file called `settings.toml` on the folder 
   - `ticker`: the common ticker of the token. E.g `RDN`, `SVT`, `DAI`
   - `amount_required`: amount in wei. e.g: _6e18_
   - `mintable`: boolean to indicate if we are able to mint the token on behalf of the user (i.e, only makes sense to be used on testnets). Defaults to _false_
+
+
   
-  
+ 
 ### Relation to Raiden Contracts
 
 When a new release of Raiden is made, it is very important to check what version of the raiden contracts is being used. These will affect the following parameters:
@@ -43,9 +53,3 @@ When a new release of Raiden is made, it is very important to check what version
  1. On `raiden_installer/tokens.py`, find the `Erc20Token.find_by_ticker` method and add the created Enum to `token_list_version` mapping.
  
  
-### How to make new releases.
-
-Ideally this should be done via the CI, but if you need to create the binaries manually:
-
- - Write the toml with the configuration file you would like, following the parameters defined above.
- - On Linux, there is a shell script on `tools/build_static_binary.sh`. It takes the configuration file you want as a parameter.
